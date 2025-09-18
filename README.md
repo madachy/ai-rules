@@ -28,15 +28,103 @@
 
 ### 4. **LaTeX Beamer Specs**
 - Use **beamer** with an academic look (no flashy templates).  
-- Code blocks styled with **minted** package for syntax highlighting.  
+- Code blocks are styled with **minted** package for syntax highlighting.  
 - Equations in raw LaTeX (see Rule 2).  
 - Figures should default to **vector graphics (PDF/SVG)** where possible.  
-- Title page includes:  
+- Default title page includes:  
   - Title  
   - Subtitle (if any)  
   - Author: *Ray Madachy*  
   - Institution: *Naval Postgraduate School*  
 - Use **clear section and subsection headings** throughout.
+- Use blocks very sparingly only when a slide has more than one logical section, and separate bullets would not convey the information as well.  Never use a single block which is redundant with a slide title.
+- Be careful of code listings being too long for a slide when using fontsize=\small.  Continue listings onto the next slides when the scripts are too long.
+- Use the following example as a file template.  Adhere to the same syntax, options and styles.  Always add extra notes for speaking.
+
+```
+\documentclass{beamer}
+\usepackage{graphicx}
+\usepackage{minted}[vs]
+\setminted[python]{fontsize=\small, bgcolor=gray!10, linenos=false}
+\setminted[text]{fontsize=\small}
+
+\setbeamertemplate{frametitle}[default][center]
+\setbeamertemplate{itemize items}[circle]
+
+% Top-left logo
+\usebackgroundtemplate{%  
+  \hspace{.05cm}%  
+  \includegraphics[width=1.5cm]{figures/WHAT_EVERY_ENGINEER_SHOULD_KNOW_ABOUT_PYTHON snake.png}%
+}
+
+\setbeamertemplate{footline}{\vspace{.5em}  \quad\hfill  \raisebox{1em} {Copyright  2025, Raymond J. Madachy, All Rights Reserved    \qquad \qquad \qquad \qquad  \quad \quad 
+ \insertframenumber\strut\quad\quad \qquad}}
+
+\setbeamertemplate{navigation symbols}
+{%
+\vspace{-1em}
+  \vbox{%
+  \hbox{\insertslidenavigationsymbol \quad \qquad \qquad}
+  }%
+}
+\title{What Every Engineer Should Know About Python}
+\subtitle{Chapter 0: Introduction}
+\author{Raymond J. Madachy}
+\institute{}
+\date{}
+
+\begin{document}
+
+\begin{frame}[fragile]{}
+  \titlepage
+  \note{Welcome the audience. This chapter sets the stage for why Python is useful for engineers. Briefly introduce yourself and the course structure. Emphasize accessibility and practical applications.}
+\end{frame}
+
+\begin{frame}[fragile]{Chapter 0 Overview}
+\begin{itemize}
+  \item Python as an interpreted language
+  \item Working in different environments
+  \item Python syntax essentials
+  \item First example: Projectile motion
+  \item Summary of key concepts
+\end{itemize}
+\note{Explain the roadmap of this chapter. Stress that Python is simple to start with, yet powerful. Students will see their first engineering application quickly with the projectile motion example.}
+\end{frame}
+
+\begin{frame}[fragile]{Hello World Example}
+
+% code
+\begin{minted}[bgcolor=gray!10]{python}
+print("Hello engineers around the world!")
+\end{minted}
+
+% code output
+\begin{minted}{text}
+Hello engineers around the world!
+\end{minted}
+
+\begin{itemize}
+  \item A simple program to test your Python setup.
+  \item The \texttt{print()} function displays text output.
+  \item The message is passed as a string inside quotes.
+\end{itemize}
+\note{Demonstrate that Python is straightforward. This is usually the first program in any language. Emphasize how quickly students can get results compared to compiled languages.}
+\end{frame}
+
+\begin{frame}[fragile]{Getting Started with Python}
+\begin{itemize}
+  \item Interpreters: Python REPL, Command Line
+  \item IDEs: Spyder, VS Code, PyCharm
+  \item Jupyter Notebooks: Code + Text + Output
+  \item Cloud Platforms: Google Colab, Replit
+\end{itemize}
+\note{Discuss the variety of environments students can use. Highlight pros and cons: command line for simplicity, IDEs for powerful features, notebooks for mixing text and computation, cloud for accessibility. Encourage students to try multiple options.}
+\end{frame}
+
+\end{document}
+
+
+```
 
 ### 5. **PlantUML Diagram Formatting Rules**
 - **Sequence Diagrams**: Show actors and objects only on top of lifelines and never on the bottom.  Achieve this with the "hide footbox" commmand.
