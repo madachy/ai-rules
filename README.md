@@ -38,8 +38,9 @@
   - Institution: *Naval Postgraduate School*  
 - Use **clear section and subsection headings** throughout.
 
-### 5. **PlantUML Specs**
+### 5. **PlantUML Diagram Formatting Rules**
 - **Sequence Diagrams**: Show actors and objects only on top of lifelines and never on the bottom.  Achieve this with the "hide footbox" commmand.
+- For other diagram types: follow PlantUML defaults unless overridden.
 
 ### 6. **Other Defaults**
 - **Figures/Diagrams**: Prefer Graphviz/PlantUML for system models unless another tool is specified.  
