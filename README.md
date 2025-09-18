@@ -1,6 +1,6 @@
 # 📜 Master Rule Sheet for Ray Madachy
-**Version:** v1.2  
-**Last Updated:** 2025-09-16  
+**Version:** v1.3
+**Last Updated:** 2025-09-18  
 **Changelog:** Added Rule #8 for “Requirements Hierarchy and Decomposition” with canonical exemplar and traceability matrix template  
 
 ---
@@ -36,11 +36,10 @@
   - Subtitle (if any)  
   - Author: *Ray Madachy*  
   - Institution: *Naval Postgraduate School*  
-- Use **clear section and subsection headings** throughout.  
+- Use **clear section and subsection headings** throughout.
 
-### 5. **Cost Modeling Context**
-- When relevant, reference **COCOMO**, **COSYSMO**, and **Cost Model Suite** as standard baselines.  
-- Treat “SystemCost.com” as a generalizable brand, but default to these three models unless explicitly working in IT, energy, or other sectors.  
+### 5. **PlantUML Specs**
+- **Sequence Diagrams**: Show actors and objects only on top of lifelines and never on the bottom.  Achieve this with the "hide footbox" commmand.
 
 ### 6. **Other Defaults**
 - **Figures/Diagrams**: Prefer Graphviz/PlantUML for system models unless another tool is specified.  
